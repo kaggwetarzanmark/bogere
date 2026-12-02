@@ -1,0 +1,49 @@
+---
+import { organization } from "../data/organization";
+import SectionDivider from "./SectionDivider.astro";
+---
+
+<section class="sec alt has-divider" id="faq">
+  <SectionDivider />
+  <div class="w faq-layout">
+    <header class="faq-heading">
+      <span class="eb accent-eyebrow">FAQ</span>
+      <h2>Questions, answered.</h2>
+      <a class="faq-contact" href="#contact">
+        Get in touch <span aria-hidden="true">&rarr;</span>
+      </a>
+    </header>
+    <div class="faq-list">
+      <details>
+        <summary>What is Bogere Foundation&rsquo;s vision?</summary>
+        <p>
+          Communities where youth, children and the poor are empowered to
+          improve their own livelihood through appropriate and affordable
+          alternatives.
+        </p>
+      </details>
+      <details>
+        <summary>What are the Foundation&rsquo;s program areas?</summary>
+        <p>
+          Education; child protection and rehabilitation; health education;
+          livelihoods; and community infrastructure.
+        </p>
+      </details>
+      <details>
+        <summary>How can I contact Bogere Foundation?</summary>
+        <p>
+          Call <a href={organization.phoneHref}>{organization.phone}</a> or
+          write to {organization.address.postOffice}. The head office is in
+          {organization.address.formatted}.
+        </p>
+      </details>
+      <details>
+        <summary>Where can I find registration details?</summary>
+        <p>
+          Registration details have not been provided for publication. Please
+          contact the Foundation for verified information.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>

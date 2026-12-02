@@ -1,0 +1,26 @@
+---
+import ContentPage from "../components/ContentPage.astro";
+import { organization } from "../data/organization";
+---
+
+<ContentPage
+  title="Support Bogere Foundation"
+  eyebrow="Support our work"
+  description="Get in touch to discuss volunteering or ways to support the Foundation's stated program objectives."
+>
+  <section>
+    <h2>Contact us about supporting the work</h2>
+    <p>
+      No online donation method or payment details have been provided for this
+      website. Please contact Bogere Foundation directly to discuss support.
+    </p>
+    <p>
+      Phone: <a href={organization.phoneHref}>{organization.phone}</a>
+    </p>
+    <address>
+      {organization.address.formatted}
+      <br />
+      {organization.address.postOffice}
+    </address>
+  </section>
+</ContentPage>

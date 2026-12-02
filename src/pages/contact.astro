@@ -1,0 +1,22 @@
+---
+import ContentPage from "../components/ContentPage.astro";
+import { organization } from "../data/organization";
+---
+
+<ContentPage
+  title="Contact Bogere Foundation"
+  eyebrow="Contact"
+  description="Contact the Foundation by phone or post."
+>
+  <section>
+    <h2>Head office</h2>
+    <address>
+      {organization.address.formatted}
+      <br />
+      {organization.address.postOffice}
+    </address>
+    <p>
+      Phone: <a href={organization.phoneHref}>{organization.phone}</a>
+    </p>
+  </section>
+</ContentPage>

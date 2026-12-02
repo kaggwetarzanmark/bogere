@@ -1,0 +1,22 @@
+---
+import ContentPage from "../components/ContentPage.astro";
+import { programs } from "../data/programs";
+---
+
+<ContentPage
+  title="Program areas"
+  eyebrow="What we focus on"
+  description="Bogere Foundation's stated objectives identify five areas of focus."
+>
+  <div class="content-program-list">
+    {programs.map((program) => (
+      <article>
+        <h2>
+          <a href={`/programs/${program.slug}/`}>{program.title}</a>
+        </h2>
+        <p>{program.summary}</p>
+        <a href={`/programs/${program.slug}/`}>Read about this area</a>
+      </article>
+    ))}
+  </div>
+</ContentPage>

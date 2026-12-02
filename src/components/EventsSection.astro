@@ -1,0 +1,45 @@
+---
+import { events } from "../data/events";
+import SectionDivider from "./SectionDivider.astro";
+---
+
+<section class="sec alt has-divider" id="events">
+  <SectionDivider />
+  <div class="w">
+    <header class="events-heading">
+      <div>
+        <span class="eb accent-eyebrow">Event notices</span>
+        <h2>Past community event notices.</h2>
+      </div>
+      <p class="events-source-note">
+        <span class="events-source-label">Source note</span>
+        Dates and activities below are transcribed from the supplied notices.
+      </p>
+    </header>
+    <div class="event-grid">
+      {events.map((event) => (
+        <article class="event-notice">
+          <div class="event-date-rail">
+            <time class="event-date" datetime={event.startDate}>
+              <span class="event-month">{event.month}</span>
+              <b>{event.day}</b>
+              <span class="event-year">{event.startDate.slice(0, 4)}</span>
+            </time>
+            <span class="event-date-accent" aria-hidden="true"></span>
+          </div>
+          <div class="event-card-content">
+            <div class="event-card-top">
+              <span class="event-notice-label">Notice</span>
+            </div>
+            <h3>{event.title}</h3>
+            <p class="event-date-label">{event.dateLabel}</p>
+            <p class="event-summary">{event.summary}</p>
+            <a class="btn event-link" href={`/events/${event.slug}/`}>
+              Read notice <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

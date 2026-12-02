@@ -1,0 +1,23 @@
+---
+import ContentPage from "../components/ContentPage.astro";
+import { events } from "../data/events";
+---
+
+<ContentPage
+  title="Event notices"
+  eyebrow="Our work"
+  description="The following event information is based on notices supplied to the Foundation website."
+>
+  <div class="content-program-list">
+    {events.map((event) => (
+      <article>
+        <h2>
+          <a href={`/events/${event.slug}/`}>{event.title}</a>
+        </h2>
+        <p>{event.dateLabel}</p>
+        <p>{event.summary}</p>
+        <a href={`/events/${event.slug}/`}>Read the notice</a>
+      </article>
+    ))}
+  </div>
+</ContentPage>

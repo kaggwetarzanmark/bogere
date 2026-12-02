@@ -1,0 +1,28 @@
+---
+import { organization } from "../data/organization";
+import SectionDivider from "./SectionDivider.astro";
+---
+
+<section class="sec has-divider" id="donate">
+  <SectionDivider />
+  <div class="w">
+    <div class="support-panel">
+      <div class="support-copy">
+        <span class="eb accent-eyebrow">Support us</span>
+        <h2>Ask how you can support the work.</h2>
+        <p>
+          Contact Bogere Foundation to discuss volunteering or ways to support
+          its stated program objectives.
+        </p>
+      </div>
+      <div class="support-actions">
+        <a class="btn" href={organization.phoneHref}>
+          Call {organization.phone}
+        </a>
+        <a class="btn o" href="/programs">
+          Explore program areas
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+---
+import ContentPage from "../../components/ContentPage.astro";
+import { organization } from "../../data/organization";
+import { events } from "../../data/events";
+
+export function getStaticPaths() {
+  return events.map((event) => ({
+    params: { slug: event.slug },
+    props: { event },
+  }));
+}
+
+const { event } = Astro.props;
+const eventSchema = {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: event.title,
+  description: event.summary,
+  startDate: event.startDate,
+  endDate: event.endDate,
+  organizer: {
+    "@type": "NGO",
+    name: organization.name,
+    telephone: organization.phone,
+  },
+};
+---
+
+<ContentPage
+  title={event.title}
+  eyebrow="Event notice"
+  description={event.summary}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(eventSchema)} />
+  <section>
+    <h2>{event.dateLabel}</h2>
+    {event.details.map((detail) => (
+      <p>{detail}</p>
+    ))}
+    {event.slug === "clean-bugiri-town" && (
+      <p class="notice">
+        The supplied flyer has conflicting event-title and venue information.
+        Confirm the venue before publishing it.
+      </p>
+    )}
+    {event.slug === "health-outreach" && (
+      <p class="notice">
+        The venue and a final service line are cropped from the available flyer;
+        they are not included here.
+      </p>
+    )}
+  </section>
+  <p>
+    <a href="/events/">View all event notices</a>
+  </p>
+</ContentPage>

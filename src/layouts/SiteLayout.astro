@@ -1,0 +1,21 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { organization } from "../data/organization";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = organization.description } = Astro.props;
+---
+
+<BaseLayout title={`${title} | ${organization.name}`} description={description}>
+  <div class="top site-header-only">
+    <SiteHeader />
+  </div>
+  <slot />
+  <SiteFooter />
+</BaseLayout>

@@ -1,0 +1,50 @@
+---
+import AboutSection from "../components/AboutSection.astro";
+import ContactSection from "../components/ContactSection.astro";
+import DonationSection from "../components/DonationSection.astro";
+import EventsSection from "../components/EventsSection.astro";
+import FAQSection from "../components/FAQSection.astro";
+import FeatureRibbon from "../components/FeatureRibbon.astro";
+import HeroSection from "../components/HeroSection.astro";
+import ImpactSection from "../components/ImpactSection.astro";
+import ProcessSection from "../components/ProcessSection.astro";
+import ProgramsSection from "../components/ProgramsSection.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { organization } from "../data/organization";
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  name: organization.name,
+  alternateName: organization.alternateName,
+  description: organization.description,
+  telephone: organization.phone,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: organization.address.streetAddress,
+    postOfficeBoxNumber: organization.address.postOfficeBoxNumber,
+    addressLocality: organization.address.addressLocality,
+    addressRegion: organization.address.addressRegion,
+    addressCountry: organization.address.addressCountry,
+  },
+};
+---
+
+<BaseLayout>
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify(organizationSchema)}
+  />
+  <HeroSection />
+  <FeatureRibbon />
+  <AboutSection />
+  <ImpactSection />
+  <ProgramsSection />
+  <ProcessSection />
+  <EventsSection />
+  <DonationSection />
+  <FAQSection />
+  <ContactSection />
+  <SiteFooter />
+</BaseLayout>

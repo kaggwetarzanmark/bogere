@@ -1,0 +1,49 @@
+---
+import { organization } from "../data/organization";
+import SectionDivider from "./SectionDivider.astro";
+---
+
+<section class="sec has-divider" id="contact">
+  <SectionDivider />
+  <div class="w">
+    <header class="contact-heading">
+      <div>
+        <span class="eb accent-eyebrow">Contact</span>
+        <h2>Get in touch with BF.</h2>
+      </div>
+      <p>
+        For enquiries about the Foundation&rsquo;s work, volunteering or
+        support, contact the head office.
+      </p>
+    </header>
+    <div class="contact-grid">
+      <article class="contact-office">
+        <div class="contact-card-top">
+          <span class="contact-label">Head office</span>
+          <span class="contact-index" aria-hidden="true">
+            01
+          </span>
+        </div>
+        <address>
+          {organization.address.formatted}
+          <br />
+          {organization.address.postOffice}
+        </address>
+      </article>
+      <article class="contact-phone-card">
+        <div class="contact-card-top">
+          <span class="contact-label">Phone</span>
+          <span class="contact-index" aria-hidden="true">
+            02
+          </span>
+        </div>
+        <a class="contact-phone-number" href={organization.phoneHref}>
+          {organization.phone}
+        </a>
+        <a class="btn contact-call" href={organization.phoneHref}>
+          Call Bogere Foundation
+        </a>
+      </article>
+    </div>
+  </div>
+</section>

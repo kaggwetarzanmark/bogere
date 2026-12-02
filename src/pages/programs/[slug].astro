@@ -1,0 +1,29 @@
+---
+import ContentPage from "../../components/ContentPage.astro";
+import { programs } from "../../data/programs";
+
+export function getStaticPaths() {
+  return programs.map((program) => ({
+    params: { slug: program.slug },
+    props: { program },
+  }));
+}
+
+const { program } = Astro.props;
+---
+
+<ContentPage
+  title={program.title}
+  eyebrow="Program area"
+  description={program.summary}
+>
+  <section>
+    <h2>Stated objectives</h2>
+    {program.details.map((detail) => (
+      <p>{detail}</p>
+    ))}
+  </section>
+  <p>
+    <a href="/programs/">View all program areas</a>
+  </p>
+</ContentPage>

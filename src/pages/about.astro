@@ -1,0 +1,43 @@
+---
+import ContentPage from "../components/ContentPage.astro";
+import { organization } from "../data/organization";
+---
+
+<ContentPage
+  title="About Bogere Foundation"
+  eyebrow="About us"
+  description="Bogere Foundation (BF) works toward empowered communities and improved livelihoods."
+>
+  <section>
+    <h2>Our vision</h2>
+    <p>
+      Communities where youth, children and the poor are empowered to improve
+      their own livelihood through appropriate and affordable alternatives.
+    </p>
+  </section>
+  <section>
+    <h2>Our mission</h2>
+    <p>
+      To give hope to the needy, vulnerable, children and communities affected
+      by poverty, abuse, violence, disease and other natural calamities.
+    </p>
+  </section>
+  <section>
+    <h2>Our main objective</h2>
+    <p>
+      A holistic transformation of young people and disadvantaged communities
+      through training, empowerment and exposure to life-changing innovations.
+    </p>
+  </section>
+  <section>
+    <h2>Head office</h2>
+    <address>
+      {organization.address.formatted}
+      <br />
+      {organization.address.postOffice}
+    </address>
+    <p>
+      Phone: <a href={organization.phoneHref}>{organization.phone}</a>
+    </p>
+  </section>
+</ContentPage>

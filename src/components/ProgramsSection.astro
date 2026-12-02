@@ -1,0 +1,37 @@
+---
+import { programs } from "../data/programs";
+import SectionDivider from "./SectionDivider.astro";
+---
+
+<section class="sec alt has-divider" id="programs">
+  <SectionDivider />
+  <div class="w">
+    <header class="programs-heading">
+      <div>
+        <span class="eb">Program objectives</span>
+        <h2>Five areas. One purpose.</h2>
+      </div>
+      <p>
+        BF brings these stated objectives together to support the holistic
+        transformation of young people and disadvantaged communities.
+      </p>
+    </header>
+    <div class="program-path">
+      {programs.map((program, index) => (
+        <a class="program-step" href={`/programs/${program.slug}/`}>
+          <span class="program-step-index" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <div class="program-step-content">
+            <h3>
+              {program.slug === "child-protection"
+                ? "Child protection"
+                : program.title}
+            </h3>
+            <p>{program.summary}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

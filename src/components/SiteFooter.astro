@@ -1,0 +1,58 @@
+---
+import { organization } from "../data/organization";
+import { programs } from "../data/programs";
+---
+
+<footer class="ft">
+  <div class="w">
+    <div class="ft-brand">
+      <div class="br">
+        <img src="/images/M.jpg" alt="" />
+        {organization.name}
+      </div>
+      <p>{organization.tagline}</p>
+      <a class="btn" href="/programs">
+        Explore our programs
+      </a>
+    </div>
+    <div class="ft-links">
+      <h4>Explore</h4>
+      <a href="/about">About</a>
+      <a href="/impact">Impact</a>
+      <a href="/stories">Stories</a>
+      <a href="/events">Events</a>
+    </div>
+    <div class="ft-links">
+      <h4>Programs</h4>
+      {programs.map((program) => (
+        <a href={`/programs/${program.slug}/`}>{program.title}</a>
+      ))}
+      <a href="/donate">Donate</a>
+    </div>
+    <div class="ft-links">
+      <h4>Contact</h4>
+      <span>Head office</span>
+      <address>
+        {organization.address.formatted}
+        <br />
+        {organization.address.postOffice}
+      </address>
+      <a href={organization.phoneHref}>{organization.phone}</a>
+    </div>
+    <div class="ft-links ft-legal">
+      <h4>Legal</h4>
+      <a href="/privacy-policy">Privacy policy</a>
+      <a href="/terms-of-service">Terms of service</a>
+      <a href="/cookie-policy">Cookie policy</a>
+      <a href="/advertising-disclosure">Advertising disclosure</a>
+      <a href="/disclaimer">Disclaimer</a>
+    </div>
+  </div>
+  <div class="cp">
+    <span>
+      &copy; {new Date().getFullYear()} {organization.name}. All rights
+      reserved.
+    </span>
+    <span>{organization.tagline}</span>
+  </div>
+</footer>

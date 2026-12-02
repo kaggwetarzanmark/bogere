@@ -1,0 +1,26 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+interface Props {
+  title: string;
+  eyebrow: string;
+  description: string;
+}
+
+const { title, eyebrow, description } = Astro.props;
+---
+
+<SiteLayout title={title} description={description}>
+  <main class="sec content-page">
+    <div class="w">
+      <header class="page-heading">
+        <span class="eb">{eyebrow}</span>
+        <h1>{title}</h1>
+        <p class="lead">{description}</p>
+      </header>
+      <div class="page-body">
+        <slot />
+      </div>
+    </div>
+  </main>
+</SiteLayout>

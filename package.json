@@ -1,0 +1,21 @@
+{
+  "name": "bogere-foundation",
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "format": "prettier --plugin prettier-plugin-astro --write \"src/**/*.astro\" \"src/**/*.css\" astro.config.mjs package.json tsconfig.json README.md"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2"
+  }
+}

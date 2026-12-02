@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.astro/
+.playwright-mcp/
+bogere-v2-2-bold-corporate.html

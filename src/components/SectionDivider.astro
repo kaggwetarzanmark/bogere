@@ -1,0 +1,12 @@
+---
+interface Props {
+  tone?: "light" | "dark";
+}
+
+const { tone = "light" } = Astro.props;
+---
+
+<div
+  class={`section-divider section-divider--${tone}`}
+  aria-hidden="true"
+></div>
