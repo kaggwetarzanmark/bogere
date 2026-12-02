@@ -1,5 +1,8 @@
 ---
 import { organization } from "../data/organization";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import Icon from "./Icon.astro";
+import PhoneIcon from "@hugeicons/core-free-icons/PhoneIcon";
 import SectionDivider from "./SectionDivider.astro";
 ---
 
@@ -16,11 +19,15 @@ import SectionDivider from "./SectionDivider.astro";
         </p>
       </div>
       <div class="support-actions">
-        <a class="btn" href={organization.phoneHref}>
-          Call {organization.phone}
-        </a>
+        {organization.phoneNumbers.map((phone) => (
+          <a class="btn" href={phone.href}>
+            <Icon icon={PhoneIcon} />
+            Call {phone.number}
+          </a>
+        ))}
         <a class="btn o" href="/programs">
           Explore program areas
+          <Icon icon={ArrowRight01Icon} />
         </a>
       </div>
     </div>

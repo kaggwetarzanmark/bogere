@@ -21,7 +21,7 @@ const eventSchema = {
   organizer: {
     "@type": "NGO",
     name: organization.name,
-    telephone: organization.phone,
+    telephone: organization.phoneNumbers.map((phone) => phone.number),
   },
 };
 ---

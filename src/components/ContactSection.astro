@@ -1,5 +1,8 @@
 ---
 import { organization } from "../data/organization";
+import Icon from "./Icon.astro";
+import Location01Icon from "@hugeicons/core-free-icons/Location01Icon";
+import PhoneIcon from "@hugeicons/core-free-icons/PhoneIcon";
 import SectionDivider from "./SectionDivider.astro";
 ---
 
@@ -19,9 +22,9 @@ import SectionDivider from "./SectionDivider.astro";
     <div class="contact-grid">
       <article class="contact-office">
         <div class="contact-card-top">
-          <span class="contact-label">Head office</span>
-          <span class="contact-index" aria-hidden="true">
-            01
+          <span class="contact-label">
+            <Icon icon={Location01Icon} size={16} />
+            Head office
           </span>
         </div>
         <address>
@@ -32,15 +35,20 @@ import SectionDivider from "./SectionDivider.astro";
       </article>
       <article class="contact-phone-card">
         <div class="contact-card-top">
-          <span class="contact-label">Phone</span>
-          <span class="contact-index" aria-hidden="true">
-            02
+          <span class="contact-label">
+            <Icon icon={PhoneIcon} size={16} />
+            Phone
           </span>
         </div>
-        <a class="contact-phone-number" href={organization.phoneHref}>
-          {organization.phone}
-        </a>
-        <a class="btn contact-call" href={organization.phoneHref}>
+        <div class="contact-phone-list">
+          {organization.phoneNumbers.map((phone) => (
+            <a class="contact-phone-number" href={phone.href}>
+              {phone.number}
+            </a>
+          ))}
+        </div>
+        <a class="btn contact-call" href={organization.phoneNumbers[0].href}>
+          <Icon icon={PhoneIcon} />
           Call Bogere Foundation
         </a>
       </article>

@@ -1,6 +1,20 @@
 ---
 import { programs } from "../data/programs";
+import BookOpen01Icon from "@hugeicons/core-free-icons/BookOpen01Icon";
+import HealthIcon from "@hugeicons/core-free-icons/HealthIcon";
+import Hospital01Icon from "@hugeicons/core-free-icons/Hospital01Icon";
+import Icon from "./Icon.astro";
 import SectionDivider from "./SectionDivider.astro";
+import ShieldCheckIcon from "@hugeicons/core-free-icons/ShieldCheckIcon";
+import UserGroupIcon from "@hugeicons/core-free-icons/UserGroupIcon";
+
+const programIcons = [
+  BookOpen01Icon,
+  ShieldCheckIcon,
+  HealthIcon,
+  UserGroupIcon,
+  Hospital01Icon,
+];
 ---
 
 <section class="sec alt has-divider" id="programs">
@@ -20,7 +34,7 @@ import SectionDivider from "./SectionDivider.astro";
       {programs.map((program, index) => (
         <a class="program-step" href={`/programs/${program.slug}/`}>
           <span class="program-step-index" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")}
+            <Icon icon={programIcons[index]} size={18} />
           </span>
           <div class="program-step-content">
             <h3>

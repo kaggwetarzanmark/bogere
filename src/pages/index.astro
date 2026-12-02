@@ -19,7 +19,7 @@ const organizationSchema = {
   name: organization.name,
   alternateName: organization.alternateName,
   description: organization.description,
-  telephone: organization.phone,
+  telephone: organization.phoneNumbers.map((phone) => phone.number),
   address: {
     "@type": "PostalAddress",
     streetAddress: organization.address.streetAddress,

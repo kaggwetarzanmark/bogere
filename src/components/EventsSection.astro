@@ -1,5 +1,8 @@
 ---
 import { events } from "../data/events";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import Calendar01Icon from "@hugeicons/core-free-icons/Calendar01Icon";
+import Icon from "./Icon.astro";
 import SectionDivider from "./SectionDivider.astro";
 ---
 
@@ -29,13 +32,16 @@ import SectionDivider from "./SectionDivider.astro";
           </div>
           <div class="event-card-content">
             <div class="event-card-top">
-              <span class="event-notice-label">Notice</span>
+              <span class="event-notice-label">
+                <Icon icon={Calendar01Icon} size={14} />
+                Notice
+              </span>
             </div>
             <h3>{event.title}</h3>
             <p class="event-date-label">{event.dateLabel}</p>
             <p class="event-summary">{event.summary}</p>
             <a class="btn event-link" href={`/events/${event.slug}/`}>
-              Read notice <span aria-hidden="true">&rarr;</span>
+              Read notice <Icon icon={ArrowRight01Icon} size={18} />
             </a>
           </div>
         </article>

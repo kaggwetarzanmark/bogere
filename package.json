@@ -12,6 +12,7 @@
     "format": "prettier --plugin prettier-plugin-astro --write \"src/**/*.astro\" \"src/**/*.css\" astro.config.mjs package.json tsconfig.json README.md"
   },
   "dependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0",
     "astro": "^7.4.14"
   },
   "devDependencies": {

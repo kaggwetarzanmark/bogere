@@ -1,5 +1,8 @@
 ---
 import SiteHeader from "./SiteHeader.astro";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import HeartHandshakeIcon from "@hugeicons/core-free-icons/HeartHandshakeIcon";
+import Icon from "./Icon.astro";
 ---
 
 <div class="top">
@@ -20,10 +23,12 @@ import SiteHeader from "./SiteHeader.astro";
         </p>
         <div class="row hero-actions">
           <a class="btn" href="/donate">
+            <Icon icon={HeartHandshakeIcon} />
             Support us
           </a>
           <a class="btn o" href="/programs">
             See programs
+            <Icon icon={ArrowRight01Icon} />
           </a>
         </div>
       </div>

@@ -15,7 +15,13 @@ import { organization } from "../data/organization";
       website. Please contact Bogere Foundation directly to discuss support.
     </p>
     <p>
-      Phone: <a href={organization.phoneHref}>{organization.phone}</a>
+      Phone:
+      {organization.phoneNumbers.map((phone, index) => (
+        <>
+          {index > 0 && " or "}
+          <a href={phone.href}>{phone.number}</a>
+        </>
+      ))}
     </p>
     <address>
       {organization.address.formatted}

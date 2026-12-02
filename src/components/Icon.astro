@@ -1,0 +1,27 @@
+---
+type IconNode = readonly [string, Readonly<Record<string, string | number>>];
+
+interface Props {
+  icon: readonly IconNode[];
+  size?: number;
+}
+
+const { icon, size = 20 } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  aria-hidden="true"
+  focusable="false"
+>
+  {icon.map(([tag, attributes]) => {
+    if (tag !== "path") return null;
+    const { key: _key, ...pathAttributes } = attributes;
+    return <path {...pathAttributes} />;
+  })}
+</svg>

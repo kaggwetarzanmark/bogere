@@ -1,6 +1,10 @@
 ---
 import { organization } from "../data/organization";
 import { programs } from "../data/programs";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import Location01Icon from "@hugeicons/core-free-icons/Location01Icon";
+import PhoneIcon from "@hugeicons/core-free-icons/PhoneIcon";
+import Icon from "./Icon.astro";
 ---
 
 <footer class="ft">
@@ -12,6 +16,7 @@ import { programs } from "../data/programs";
       </div>
       <p>{organization.tagline}</p>
       <a class="btn" href="/programs">
+        <Icon icon={ArrowRight01Icon} size={18} />
         Explore our programs
       </a>
     </div>
@@ -29,15 +34,31 @@ import { programs } from "../data/programs";
       ))}
       <a href="/donate">Donate</a>
     </div>
-    <div class="ft-links">
+    <div class="ft-links ft-contact">
       <h4>Contact</h4>
-      <span>Head office</span>
-      <address>
-        {organization.address.formatted}
-        <br />
-        {organization.address.postOffice}
-      </address>
-      <a href={organization.phoneHref}>{organization.phone}</a>
+      <div class="ft-contact-group">
+        <div class="ft-contact-label">
+          <Icon icon={Location01Icon} size={16} />
+          Head office
+        </div>
+        <address>
+          {organization.address.streetAddress},{" "}
+          {organization.address.addressRegion}
+          <br />
+          {organization.address.postOffice}
+        </address>
+      </div>
+      <div class="ft-contact-group">
+        <div class="ft-contact-label">
+          <Icon icon={PhoneIcon} size={16} />
+          Phone
+        </div>
+        <div class="ft-contact-phones">
+          {organization.phoneNumbers.map((phone) => (
+            <a href={phone.href}>{phone.number}</a>
+          ))}
+        </div>
+      </div>
     </div>
     <div class="ft-links ft-legal">
       <h4>Legal</h4>

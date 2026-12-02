@@ -1,5 +1,9 @@
 ---
+import GraduationCapIcon from "@hugeicons/core-free-icons/GraduationCapIcon";
+import Icon from "./Icon.astro";
+import Idea01Icon from "@hugeicons/core-free-icons/Idea01Icon";
 import SectionDivider from "./SectionDivider.astro";
+import UserGroupIcon from "@hugeicons/core-free-icons/UserGroupIcon";
 ---
 
 <section class="sec objective-section has-divider" id="objective">
@@ -12,7 +16,7 @@ import SectionDivider from "./SectionDivider.astro";
     <ol class="objective-list" aria-label="Our objective">
       <li class="objective-item">
         <span class="objective-index" aria-hidden="true">
-          01
+          <Icon icon={GraduationCapIcon} size={26} />
         </span>
         <h3>Training</h3>
         <p>
@@ -22,7 +26,7 @@ import SectionDivider from "./SectionDivider.astro";
       </li>
       <li class="objective-item">
         <span class="objective-index" aria-hidden="true">
-          02
+          <Icon icon={UserGroupIcon} size={26} />
         </span>
         <h3>Empowerment</h3>
         <p>
@@ -32,7 +36,7 @@ import SectionDivider from "./SectionDivider.astro";
       </li>
       <li class="objective-item">
         <span class="objective-index" aria-hidden="true">
-          03
+          <Icon icon={Idea01Icon} size={26} />
         </span>
         <h3>Exposure</h3>
         <p>Connect communities with life-changing innovations.</p>

@@ -1,5 +1,7 @@
 ---
 import { organization } from "../data/organization";
+import ArrowRight01Icon from "@hugeicons/core-free-icons/ArrowRight01Icon";
+import Icon from "./Icon.astro";
 import SectionDivider from "./SectionDivider.astro";
 ---
 
@@ -10,7 +12,7 @@ import SectionDivider from "./SectionDivider.astro";
       <span class="eb accent-eyebrow">FAQ</span>
       <h2>Questions, answered.</h2>
       <a class="faq-contact" href="#contact">
-        Get in touch <span aria-hidden="true">&rarr;</span>
+        Get in touch <Icon icon={ArrowRight01Icon} size={18} />
       </a>
     </header>
     <div class="faq-list">
@@ -32,8 +34,14 @@ import SectionDivider from "./SectionDivider.astro";
       <details>
         <summary>How can I contact Bogere Foundation?</summary>
         <p>
-          Call <a href={organization.phoneHref}>{organization.phone}</a> or
-          write to {organization.address.postOffice}. The head office is in
+          Call{" "}
+          {organization.phoneNumbers.map((phone, index) => (
+            <>
+              {index > 0 && " or "}
+              <a href={phone.href}>{phone.number}</a>
+            </>
+          ))}{" "}
+          or write to {organization.address.postOffice}. The head office is in{" "}
           {organization.address.formatted}.
         </p>
       </details>

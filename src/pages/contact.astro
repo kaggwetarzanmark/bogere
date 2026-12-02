@@ -16,7 +16,13 @@ import { organization } from "../data/organization";
       {organization.address.postOffice}
     </address>
     <p>
-      Phone: <a href={organization.phoneHref}>{organization.phone}</a>
+      Phone:
+      {organization.phoneNumbers.map((phone, index) => (
+        <>
+          {index > 0 && " or "}
+          <a href={phone.href}>{phone.number}</a>
+        </>
+      ))}
     </p>
   </section>
 </ContentPage>

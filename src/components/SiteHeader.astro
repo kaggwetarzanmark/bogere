@@ -1,5 +1,7 @@
 ---
 import { organization } from "../data/organization";
+import HeartHandshakeIcon from "@hugeicons/core-free-icons/HeartHandshakeIcon";
+import Icon from "./Icon.astro";
 ---
 
 <header class="nv">
@@ -18,6 +20,7 @@ import { organization } from "../data/organization";
       <a href="/contact">Contact</a>
     </nav>
     <a class="btn" href="/donate">
+      <Icon icon={HeartHandshakeIcon} size={18} />
       Donate now
     </a>
   </div>
