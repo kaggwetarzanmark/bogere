@@ -4,10 +4,7 @@ export const organization = {
   tagline: "Supporting Communities",
   description:
     "Bogere Foundation works to give hope to vulnerable people and communities facing poverty, abuse, violence, disease and natural calamities.",
-  phoneNumbers: [
-    { number: "+256 767 193263", href: "tel:+256767193263" },
-    { number: "+256 705 857941", href: "tel:+256705857941" },
-  ],
+  phoneNumbers: [{ number: "+256 705 857941", href: "tel:+256705857941" }],
   address: {
     streetAddress: "Lugolole A Village, Lugolole Parish, Batambogwe Sub-county",
     addressLocality: "Mayuge",
