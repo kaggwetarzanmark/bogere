@@ -77,10 +77,16 @@ a {
 }
 .ln a {
   opacity: 0.75;
+  transition: opacity 0.2s ease;
 }
-.ln a:hover {
+.ln a:hover,
+.ln a:focus-visible {
   opacity: 1;
-  color: var(--acc);
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--brand-red-soft);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 h1,
 h2,
